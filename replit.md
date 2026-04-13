@@ -25,3 +25,23 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - `pnpm --filter @workspace/api-server run dev` — run API server locally
 
 See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
+
+## Artifacts
+
+### Panel Engineering Checker (`artifacts/panel-checker`)
+- **Purpose**: Structural boundary wall panel validation tool
+- **Stack**: React + Vite + Tailwind CSS v4 (frontend only, no backend)
+- **Port**: 21370 (set via `PORT` env var in development)
+- **Preview Path**: `/`
+- **Workflow**: "Panel Checker" — `pnpm --filter @workspace/panel-checker run dev`
+- **Key files**:
+  - `src/lib/engineRules.ts` — All type-case engineering rules (DEFAULT_RULES, EngineSettings)
+  - `src/lib/validator.ts` — Panel validation logic (validatePanel function)
+  - `src/App.tsx` — Main UI: panel input table, rules editor, settings editor, JSON export
+- **Features**:
+  - Multi-panel input table with columns: #, Type, Case, Length, Std Top H, Total Panel H, Exc. D, Ftg Type, Ftg W/T, S1 Left, S2 Right, S3 Mid, Max Δ, Exp H, Len OK, Ftg Type, Ftg Size OK, Wall H OK, Soil OK, Status
+  - Real-time validation against engineering rules
+  - In-app editable engineering rules (Edit Rules modal)
+  - In-app editable engine settings (tolerances, PCC thickness)
+  - JSON export of full analysis results
+  - Pass/Fail/Incomplete status with issue details on hover

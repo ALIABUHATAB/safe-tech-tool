@@ -1,0 +1,177 @@
+export interface TypeCaseRule {
+  type: number;
+  typeName: string;
+  typeDescription: string;
+  case: string;
+  soilDiffMin: number;
+  soilDiffMax: number;
+  maxPanelLength: number;
+  minPanelLength: number;
+  footingType: 'single' | 'double';
+  footingStyle: 'eccentric' | 'concentric';
+  wallHeight: number;
+  hasGrill: boolean;
+  footingWidthA: number;
+  footingLengthB: number;
+  rf1: string;
+  rf2: string;
+  rf3: string;
+  thickeningHeight: number | null;
+}
+
+export interface EngineSettings {
+  pccThickness: number;
+  toleranceLength: number;
+  toleranceFooting: number;
+  excavationDepthStandard: number;
+}
+
+export const DEFAULT_ENGINE_SETTINGS: EngineSettings = {
+  pccThickness: 100,
+  toleranceLength: 50,
+  toleranceFooting: 50,
+  excavationDepthStandard: 1500,
+};
+
+export const DEFAULT_RULES: TypeCaseRule[] = [
+  { type: 1, typeName: 'T1', typeDescription: 'Eccentric BW with Grill', case: 'C1', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 0, maxPanelLength: 6000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 300, hasGrill: true, footingWidthA: 1000, footingLengthB: 1000, rf1: '6T10', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 1, typeName: 'T1', typeDescription: 'Eccentric BW with Grill', case: 'C2', soilDiffMin: 301, soilDiffMax: 600, minPanelLength: 0, maxPanelLength: 6000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 300, hasGrill: true, footingWidthA: 1000, footingLengthB: 1000, rf1: '7T10', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 1, typeName: 'T1', typeDescription: 'Eccentric BW with Grill', case: 'C3', soilDiffMin: 601, soilDiffMax: 900, minPanelLength: 0, maxPanelLength: 6000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 300, hasGrill: true, footingWidthA: 1000, footingLengthB: 1000, rf1: '9T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 1, typeName: 'T1', typeDescription: 'Eccentric BW with Grill', case: 'C4', soilDiffMin: 901, soilDiffMax: 1200, minPanelLength: 0, maxPanelLength: 6000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 300, hasGrill: true, footingWidthA: 1200, footingLengthB: 1200, rf1: '7T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C1', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 0, maxPanelLength: 3500, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1200, footingLengthB: 1200, rf1: '7T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C2', soilDiffMin: 301, soilDiffMax: 600, minPanelLength: 0, maxPanelLength: 3500, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1200, footingLengthB: 1200, rf1: '9T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C3', soilDiffMin: 601, soilDiffMax: 900, minPanelLength: 0, maxPanelLength: 3500, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1500, footingLengthB: 1500, rf1: '14T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C4', soilDiffMin: 901, soilDiffMax: 1200, minPanelLength: 0, maxPanelLength: 3500, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1500, footingLengthB: 1500, rf1: '10T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: 1400 },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C5', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 3501, maxPanelLength: 4500, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1500, footingLengthB: 1500, rf1: '8T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C6', soilDiffMin: 301, soilDiffMax: 600, minPanelLength: 3501, maxPanelLength: 4500, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1500, footingLengthB: 1500, rf1: '11T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C7', soilDiffMin: 601, soilDiffMax: 900, minPanelLength: 3501, maxPanelLength: 4500, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1500, footingLengthB: 1500, rf1: '8T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: 1200 },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C8', soilDiffMin: 901, soilDiffMax: 1200, minPanelLength: 3501, maxPanelLength: 4500, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1500, footingLengthB: 1500, rf1: '12T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: 1400 },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C9', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 4501, maxPanelLength: 5500, footingType: 'double', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1000, footingLengthB: 1000, rf1: '5T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C10', soilDiffMin: 301, soilDiffMax: 600, minPanelLength: 4501, maxPanelLength: 5500, footingType: 'double', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1000, footingLengthB: 1000, rf1: '7T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C11', soilDiffMin: 601, soilDiffMax: 900, minPanelLength: 4501, maxPanelLength: 5500, footingType: 'double', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1200, footingLengthB: 1200, rf1: '11T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 2, typeName: 'T2', typeDescription: 'Eccentric BW Full Solid', case: 'C12', soilDiffMin: 901, soilDiffMax: 1200, minPanelLength: 4501, maxPanelLength: 5500, footingType: 'double', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1200, footingLengthB: 1200, rf1: '8T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: 1400 },
+  { type: 3, typeName: 'T3', typeDescription: 'Eccentric BW Double Wall', case: 'C1', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 0, maxPanelLength: 4000, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1500, footingLengthB: 1500, rf1: '8T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 3, typeName: 'T3', typeDescription: 'Eccentric BW Double Wall', case: 'C2', soilDiffMin: 301, soilDiffMax: 600, minPanelLength: 0, maxPanelLength: 4000, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1500, footingLengthB: 1500, rf1: '12T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 3, typeName: 'T3', typeDescription: 'Eccentric BW Double Wall', case: 'C3', soilDiffMin: 601, soilDiffMax: 900, minPanelLength: 0, maxPanelLength: 4000, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1500, footingLengthB: 1500, rf1: '8T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: 1200 },
+  { type: 3, typeName: 'T3', typeDescription: 'Eccentric BW Double Wall', case: 'C4', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 4001, maxPanelLength: 5000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1000, footingLengthB: 1000, rf1: '6T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 3, typeName: 'T3', typeDescription: 'Eccentric BW Double Wall', case: 'C5', soilDiffMin: 301, soilDiffMax: 600, minPanelLength: 4001, maxPanelLength: 5000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1200, footingLengthB: 1200, rf1: '8T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 3, typeName: 'T3', typeDescription: 'Eccentric BW Double Wall', case: 'C6', soilDiffMin: 601, soilDiffMax: 900, minPanelLength: 4001, maxPanelLength: 5000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1200, footingLengthB: 1200, rf1: '6T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: 1200 },
+  { type: 3, typeName: 'T3', typeDescription: 'Eccentric BW Double Wall', case: 'C7', soilDiffMin: 901, soilDiffMax: 1200, minPanelLength: 4001, maxPanelLength: 5000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1200, footingLengthB: 1200, rf1: '8T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: 1400 },
+  { type: 4, typeName: 'T4', typeDescription: 'Eccentric BW Double Wall', case: 'C1', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 0, maxPanelLength: 4000, footingType: 'single', footingStyle: 'eccentric', wallHeight: 1800, hasGrill: false, footingWidthA: 1500, footingLengthB: 1500, rf1: '8T10', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 5, typeName: 'T5', typeDescription: 'Eccentric BW with Grill', case: 'C1', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 2001, maxPanelLength: 4000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 60, hasGrill: true, footingWidthA: 1000, footingLengthB: 800, rf1: '6T10', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 5, typeName: 'T5', typeDescription: 'Eccentric BW with Grill', case: 'C2', soilDiffMin: 301, soilDiffMax: 600, minPanelLength: 2001, maxPanelLength: 4000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 60, hasGrill: true, footingWidthA: 1000, footingLengthB: 900, rf1: '6T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 5, typeName: 'T5', typeDescription: 'Eccentric BW with Grill', case: 'C3', soilDiffMin: 601, soilDiffMax: 900, minPanelLength: 2001, maxPanelLength: 4000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 60, hasGrill: true, footingWidthA: 1000, footingLengthB: 1100, rf1: '8T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 5, typeName: 'T5A', typeDescription: 'Eccentric BW with Grill', case: 'C1', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 0, maxPanelLength: 4000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 60, hasGrill: true, footingWidthA: 800, footingLengthB: 800, rf1: '5T10', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 5, typeName: 'T5A', typeDescription: 'Eccentric BW with Grill', case: 'C2', soilDiffMin: 301, soilDiffMax: 600, minPanelLength: 0, maxPanelLength: 4000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 60, hasGrill: true, footingWidthA: 800, footingLengthB: 800, rf1: '5T10', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 5, typeName: 'T5A', typeDescription: 'Eccentric BW with Grill', case: 'C3', soilDiffMin: 601, soilDiffMax: 900, minPanelLength: 0, maxPanelLength: 4000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 60, hasGrill: true, footingWidthA: 800, footingLengthB: 1000, rf1: '6T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 5, typeName: 'T5A', typeDescription: 'Eccentric BW with Grill + Thickening', case: 'C4', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 0, maxPanelLength: 6000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 60, hasGrill: true, footingWidthA: 1000, footingLengthB: 800, rf1: '6T10', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: 1200 },
+  { type: 5, typeName: 'T5A', typeDescription: 'Eccentric BW with Grill + Thickening', case: 'C5', soilDiffMin: 301, soilDiffMax: 600, minPanelLength: 0, maxPanelLength: 6000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 60, hasGrill: true, footingWidthA: 1000, footingLengthB: 900, rf1: '9T10', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: 1200 },
+  { type: 5, typeName: 'T5A', typeDescription: 'Eccentric BW with Grill + Thickening', case: 'C6', soilDiffMin: 601, soilDiffMax: 900, minPanelLength: 0, maxPanelLength: 6000, footingType: 'double', footingStyle: 'eccentric', wallHeight: 60, hasGrill: true, footingWidthA: 1000, footingLengthB: 1200, rf1: '7T12', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: 1200 },
+  { type: 6, typeName: 'T6', typeDescription: 'Concentric BW with Grill', case: 'C1', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 0, maxPanelLength: 6000, footingType: 'double', footingStyle: 'concentric', wallHeight: 60, hasGrill: true, footingWidthA: 1000, footingLengthB: 900, rf1: '6T10', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+  { type: 6, typeName: 'T6', typeDescription: 'Concentric BW with Grill', case: 'C1A', soilDiffMin: 0, soilDiffMax: 300, minPanelLength: 0, maxPanelLength: 2000, footingType: 'single', footingStyle: 'concentric', wallHeight: 60, hasGrill: true, footingWidthA: 700, footingLengthB: 700, rf1: '3T10', rf2: 'T12@200', rf3: 'T10@200', thickeningHeight: null },
+];
+
+export const DEFAULT_RULES_VERSION = 1;
+
+export function getRuleKey(rule: TypeCaseRule) {
+  return `${rule.typeName}-${rule.case}`;
+}
+
+export function mergeRulesWithDefaults(savedRules: TypeCaseRule[]) {
+  const savedByKey = new Map(savedRules.map((r) => [getRuleKey(r), r]));
+  const merged: TypeCaseRule[] = DEFAULT_RULES.map((defaultRule) => savedByKey.get(getRuleKey(defaultRule)) ?? defaultRule);
+  const mergedKeys = new Set(merged.map(getRuleKey));
+  const extraRules = savedRules.filter((rule) => !mergedKeys.has(getRuleKey(rule)));
+  return [...merged, ...extraRules];
+}
+
+export function parseTypeCase(typeCase: string): { typeName: string; caseName: string } | null {
+  const match = typeCase.match(/^(T\d+A?)(C\d+A?)$/i);
+  if (!match) return null;
+  return { typeName: match[1].toUpperCase(), caseName: match[2].toUpperCase() };
+}
+
+export function findRule(typeCase: string, rules: TypeCaseRule[] = DEFAULT_RULES): TypeCaseRule | null {
+  const parsed = parseTypeCase(typeCase);
+  if (!parsed) return null;
+  return rules.find(r => r.typeName === parsed.typeName && r.case === parsed.caseName) ?? null;
+}
+
+export interface PanelValidationResult {
+  lengthOk: boolean | null;
+  lengthWithinMax: boolean | null;
+  soilDiffOk: boolean | null;
+  footingTypeOk: boolean | null;
+  footingWidthOk: boolean | null;
+  wallHeightOk: boolean | null;
+  matchedRule: TypeCaseRule | null;
+  maxSoilDiff: number | null;
+  cgX: number | null;
+  footingCentered: boolean | null;
+  needsManualCheck: string[];
+}
+
+import type { ExtractedPanel } from './dxf-types';
+export function validatePanelAgainstRules(
+  panel: ExtractedPanel,
+  rules: TypeCaseRule[] = DEFAULT_RULES,
+  settings: EngineSettings = DEFAULT_ENGINE_SETTINGS
+): PanelValidationResult {
+  const rule = findRule(panel.typeCase, rules);
+  const needsManualCheck: string[] = [];
+
+  if (!rule) {
+    return {
+      lengthOk: null, lengthWithinMax: null, soilDiffOk: null,
+      footingTypeOk: null, footingWidthOk: null, wallHeightOk: null,
+      matchedRule: null, maxSoilDiff: null, cgX: null, footingCentered: null,
+      needsManualCheck: ['No matching rule found for ' + panel.typeCase],
+    };
+  }
+
+  // Wall Height validation: ±50mm tolerance from rule.wallHeight
+  let wallHeightOk: boolean | null = null;
+  if (panel.wallHeight != null && rule.wallHeight) {
+    wallHeightOk = Math.abs(panel.wallHeight - rule.wallHeight) <= 50;
+  }
+
+  let lengthOk: boolean | null = null;
+  let lengthWithinMax: boolean | null = null;
+  if (panel.length != null) {
+    lengthWithinMax = panel.length <= rule.maxPanelLength + settings.toleranceLength;
+    lengthOk = panel.length >= rule.minPanelLength - settings.toleranceLength &&
+               panel.length <= rule.maxPanelLength + settings.toleranceLength;
+  } else {
+    needsManualCheck.push('Length not extracted');
+  }
+
+  const soilVals = [panel.soilLevels.s1Left, panel.soilLevels.s2Right, panel.soilLevels.s3Middle].filter((v): v is number => v != null);
+  const maxSoilDiff = soilVals.length > 0 ? Math.max(...soilVals) : null;
+  let soilDiffOk: boolean | null = null;
+  if (maxSoilDiff != null) {
+    soilDiffOk = maxSoilDiff >= rule.soilDiffMin && maxSoilDiff <= rule.soilDiffMax;
+  } else {
+    needsManualCheck.push('Soil levels not extracted');
+  }
+
+  let footingTypeOk: boolean | null = null;
+  let footingWidthOk: boolean | null = null;
+  if (panel.footing) {
+    footingTypeOk = panel.footing.type === rule.footingType;
+    footingWidthOk = Math.abs(panel.footing.width - rule.footingWidthA) <= settings.toleranceFooting;
+  } else {
+    needsManualCheck.push('Footing not detected');
+  }
+
+  let cgX: number | null = null;
+  let footingCentered: boolean | null = null;
+  if (panel.boundingBox && panel.footing) {
+    cgX = (panel.boundingBox.minX + panel.boundingBox.maxX) / 2;
+    footingCentered = Math.abs(panel.footing.centerX - cgX) < 200;
+  }
+
+  return {
+    lengthOk, lengthWithinMax, soilDiffOk, footingTypeOk, footingWidthOk, wallHeightOk,
+    matchedRule: rule, maxSoilDiff, cgX, footingCentered, needsManualCheck,
+  };
+}
