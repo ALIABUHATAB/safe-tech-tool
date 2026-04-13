@@ -1,0 +1,12 @@
+﻿.local/
+.sixth/
+.agents/
+node_modules/
+artifacts/
+*.dxf
+*.rar
+*.zip
+dist/
+build/
+.env
+*.log
